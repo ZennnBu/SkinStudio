@@ -191,8 +191,28 @@ $$('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;$$('[data-tool]'
 $('#undoBtn').onclick=()=>{if(history.length){redoStack.push(ctx.getImageData(0,0,64,64));ctx.putImageData(history.pop(),0,0);refresh()}};$('#redoBtn').onclick=()=>{if(redoStack.length){history.push(ctx.getImageData(0,0,64,64));ctx.putImageData(redoStack.pop(),0,0);refresh()}};
 $('#clearBtn').onclick=()=>{snapshot();ctx.clearRect(0,0,64,64);refresh()};
 $('#modelSelect').onchange=e=>{model=e.target.value;render3D()};
-function navigate(page){$$('.page').forEach(p=>p.classList.toggle('active',p.id===page));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='editor')setTimeout(()=>{resize3D();render3D()},80);if(page==='library')renderLibrary()}
-$$('.nav button').forEach(b=>b.onclick=()=>navigate(b.dataset.page));['topCreate','heroCreate','libraryCreate'].forEach(id=>$('#'+id).onclick=()=>navigate('editor'));$('#viewLibrary').onclick=()=>navigate('library');
+function navigate(page){
+ const target=document.getElementById(page);
+ if(!target||!target.classList.contains('page')){console.error('Unknown SkinStudio page:',page);return}
+ document.querySelectorAll('main .page').forEach(p=>{
+  const active=p===target;
+  p.classList.toggle('active',active);
+  p.style.display=active?'block':'none';
+  p.setAttribute('aria-hidden',active?'false':'true');
+ });
+ document.querySelectorAll('.nav button[data-page]').forEach(b=>{
+  const active=b.dataset.page===page;
+  b.classList.toggle('active',active);
+  b.setAttribute('aria-current',active?'page':'false');
+ });
+ if(page==='editor')setTimeout(()=>{resize3D();render3D()},100);
+ if(page==='library')renderLibrary();
+ window.scrollTo({top:0,behavior:'instant'});
+}
+document.querySelectorAll('.nav button[data-page]').forEach(b=>{
+ b.addEventListener('click',e=>{e.preventDefault();navigate(b.dataset.page)});
+});
+['topCreate','heroCreate','libraryCreate'].forEach(id=>$('#'+id).onclick=()=>navigate('editor'));$('#viewLibrary').onclick=()=>navigate('library');
 function texture(){return new THREE.CanvasTexture(canvas)}
 let scene,camera,renderer,character,autoRotate=false,drag=false,lastX=0,lastY=0;
 function init3D(){const el=$('#view3d');scene=new THREE.Scene();scene.background=new THREE.Color('#211b10');camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(3,2.1,5);camera.lookAt(0,1.05,0);renderer=new THREE.WebGLRenderer({canvas:el,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;scene.add(new THREE.HemisphereLight(0xffffff,0x4b3820,2));const light=new THREE.DirectionalLight(0xffe1a3,2.2);light.position.set(3,5,4);scene.add(light);character=new THREE.Group();scene.add(character);buildCharacter();const floor=new THREE.Mesh(new THREE.CircleGeometry(1.2,48),new THREE.MeshStandardMaterial({color:0x3a2d18,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;scene.add(floor);el.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;el.setPointerCapture(e.pointerId)});el.addEventListener('pointermove',e=>{if(drag){character.rotation.y+=(e.clientX-lastX)*.012;character.rotation.x=Math.max(-.25,Math.min(.25,character.rotation.x+(e.clientY-lastY)*.005));lastX=e.clientX;lastY=e.clientY}});['pointerup','pointercancel'].forEach(n=>el.addEventListener(n,()=>drag=false));resize3D();animate()}
