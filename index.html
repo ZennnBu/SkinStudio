@@ -12,7 +12,7 @@
 <body>
 <div class="shell">
 <header class="top"><div class="brand"><div class="logo">SS</div>Skin<span>Studio</span></div><div class="topright"><div class="pill">MINECRAFT SKIN CREATOR</div><button class="btn" id="topCreate">＋ Create skin</button></div></header>
-<nav class="nav"><button class="active" data-page="home">⌂ &nbsp;Home</button><button data-page="editor">✎ &nbsp;Editor</button><button data-page="library">▦ &nbsp;My skins</button><button data-page="gallery">✦ &nbsp;Skin suggestions</button></nav>
+<nav class="nav"><button class="active" data-page="home">⌂ &nbsp;Home</button><button data-page="editor">✎ &nbsp;Skin editor</button><button data-page="capes">◈ &nbsp;Capes</button><button data-page="library">▦ &nbsp;My skins</button><button data-page="gallery">✦ &nbsp;Skin suggestions</button></nav>
 <main>
 <section class="page active" id="home">
 <div class="hero"><div><div class="eyebrow">Your creativity, block by block</div><h1>Design your next <span style="color:var(--gold)">Minecraft</span> look.</h1><p>Create custom character skins with a pixel editor, preview them in 3D, and export a Minecraft-compatible PNG — right in your browser.</p></div><button class="btn" id="heroCreate">Start creating&nbsp; →</button></div>
@@ -33,8 +33,17 @@
 <p class="notice">Your projects are stored in this browser on this device. Export a PNG to keep a separate backup.</p>
 </div></div></div></div>
 </section>
+
+<section class="page" id="capes">
+<div class="hero"><div><div class="eyebrow">Minecraft cape textures</div><h1> Cape <span style="color:var(--gold)">Studio</span></h1><p>Browse ready-made capes or import and edit your own. Every cape downloads as a transparent 64×32 PNG texture.</p></div><div class="actions"><button class="btn secondary" id="capeImportBtn">Import cape PNG</button><button class="btn" id="capeExportBtn">Download edited cape ↓</button><input id="capeFileInput" type="file" accept="image/png" class="hidden"></div></div>
+<div class="editor-layout">
+<div class="panel"><div class="panelhead"><h3>Cape texture editor</h3><span class="sub">64 × 32 pixels · Transparent PNG</span></div><div class="canvas-wrap" style="min-height:250px"><canvas id="capeCanvas" width="64" height="32" style="width:min(100%,640px);height:auto;aspect-ratio:2;image-rendering:pixelated;background-color:#292720;background-image:linear-gradient(45deg,#3a382f 25%,transparent 25%),linear-gradient(-45deg,#3a382f 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#3a382f 75%),linear-gradient(-45deg,transparent 75%,#3a382f 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;border:1px solid #62563d;touch-action:none"></canvas></div><div class="tools"><button class="tool active" data-cape-tool="pencil">✎ Pencil</button><button class="tool" data-cape-tool="eraser">▱ Eraser</button><button class="tool" id="capeClearBtn">Clear</button><label class="tool" style="display:flex;align-items:center;gap:7px">Color <input type="color" id="capeColor" value="#d6ad55" style="width:28px;height:22px;padding:0;border:0;background:none"></label></div></div>
+<div class="panel"><div class="panelhead"><h3>Ready-made capes</h3><span class="sub">64×32 PNG</span></div><div class="gallery-grid" id="capeGalleryGrid" style="padding:12px;grid-template-columns:repeat(2,minmax(0,1fr))"></div></div>
+</div>
+<p class="notice">Cape textures are exported as transparent 64×32 PNG files. This downloads the texture only; players can install it using their preferred compatible cape mod or launcher.</p>
+</section>
 <section class="page" id="library"><div class="hero"><div><div class="eyebrow">Your collection</div><h1>My <span style="color:var(--gold)">Skins</span></h1><p>Saved designs live here, ready to edit or export.</p></div><button class="btn" id="libraryCreate">＋ New skin</button></div><div class="saved-grid" id="libraryGrid"><div class="empty">No saved skins yet. Create one in the editor.</div></div></section>
-<section class="page" id="gallery"><div class="hero"><div><div class="eyebrow">Find your next look</div><h1>Skin <span style="color:var(--gold)">Suggestions</span></h1><p>Browse ready-made Minecraft skins. Preview one in the editor, customize it, or download its PNG.</p></div><button class="btn secondary" id="galleryRefresh">↻ Refresh picks</button></div><div class="gallery-tools"><input id="skinSearch" type="search" placeholder="Search skins..."><select id="skinCategory"><option value="all">All categories</option><option value="PvP">PvP</option><option value="Hoodie">Hoodie</option><option value="Fantasy">Fantasy</option><option value="Cute">Cute</option><option value="Classic">Classic</option><option value="Gamer">Gamer</option><option value="Caps">Caps</option></select></div><div class="sectionhead"><h2>Recommended for players</h2><span class="sub" id="galleryCount"></span></div><div class="gallery-grid" id="galleryGrid"></div><p class="notice">These are original sample skins made inside SkinStudio. Choose “Use skin” to open one in the editor. Downloaded PNG files can be imported through Minecraft’s skin settings.</p></section>
+<section class="page" id="gallery"><div class="hero"><div><div class="eyebrow">Find your next look</div><h1>Skin <span style="color:var(--gold)">Suggestions</span></h1><p>Browse ready-made Minecraft skins. Preview one in the editor, customize it, or download its PNG.</p></div><button class="btn secondary" id="galleryRefresh">↻ Refresh picks</button></div><div class="gallery-tools"><input id="skinSearch" type="search" placeholder="Search skins..."><select id="skinCategory"><option value="all">All categories</option><option value="PvP">PvP</option><option value="Hoodie">Hoodie</option><option value="Fantasy">Fantasy</option><option value="Cute">Cute</option><option value="Classic">Classic</option><option value="Gamer">Gamer</option></select></div><div class="sectionhead"><h2>Recommended for players</h2><span class="sub" id="galleryCount"></span></div><div class="gallery-grid" id="galleryGrid"></div><p class="notice">These are original sample skins made inside SkinStudio. Choose “Use skin” to open one in the editor. Downloaded PNG files can be imported through Minecraft’s skin settings.</p></section>
 </main>
 <footer class="footer"><span>SkinStudio · Independent Minecraft skin creation tool</span><span>Not affiliated with Mojang or Microsoft.</span></footer>
 </div>
@@ -59,11 +68,7 @@ const galleryDefinitions=[
 {name:'Violet PvP',category:'PvP',base:'#51417c',accent:'#ad8de0',detail:'#e6d8c9',hair:'#24202f',style:8},
 {name:'Sunny Friend',category:'Cute',base:'#e0b94e',accent:'#f4df8c',detail:'#f1d4ad',hair:'#70462e',style:9},
 {name:'Iron Explorer',category:'Classic',base:'#68717b',accent:'#b7c0c8',detail:'#d9bd9b',hair:'#393b40',style:10},
-{name:'Pixel Racer',category:'Gamer',base:'#b54c38',accent:'#f2c34e',detail:'#ead1b1',hair:'#29232b',style:11},
-{name:'Street Cap',category:'Caps',base:'#334c73',accent:'#e2b84f',detail:'#e7c6a4',hair:'#34251f',style:12,cap:'#b93f39'},
-{name:'Black Snapback',category:'Caps',base:'#35343b',accent:'#b7a0df',detail:'#e2c5a6',hair:'#211d22',style:13,cap:'#17171c'},
-{name:'Sky Blue Cap',category:'Caps',base:'#4d879c',accent:'#d6e9e7',detail:'#e9c9a8',hair:'#493329',style:14,cap:'#55a9d1'},
-{name:'Golden Cap',category:'Caps',base:'#80602e',accent:'#e8c66c',detail:'#efd4b0',hair:'#39291f',style:15,cap:'#d3a63d'}
+{name:'Pixel Racer',category:'Gamer',base:'#b54c38',accent:'#f2c34e',detail:'#ead1b1',hair:'#29232b',style:11}
 ];
 function makeGallerySkin(def){
  const c=document.createElement('canvas');c.width=64;c.height=64;const g=c.getContext('2d');
@@ -88,7 +93,7 @@ function makeGallerySkin(def){
  fill(40,0,8,8,def.hair);fill(0,0,8,8,def.hair);fill(0,8,8,8,def.hair);
  fill(16,0,8,8,def.hair);fill(24,0,8,8,def.hair);
  // Cap category: draw a clear cap crown and front brim on the head texture.
- if(def.category==='Caps'){fill(8,0,8,8,def.cap);fill(16,0,8,8,def.cap);fill(24,0,8,8,def.cap);fill(8,8,8,2,def.cap);fill(8,10,8,1,def.accent);fill(0,0,8,8,def.cap);fill(0,8,8,3,def.cap)}
+ 
  // Arm and leg accents
  fill(44,24,4,2,def.detail);fill(4,24,4,2,def.detail);
  fill(20,56,4,2,def.accent);fill(24,56,4,2,def.accent);
@@ -110,6 +115,63 @@ function renderGallery(){
  });
 }
 $('#skinSearch').addEventListener('input',renderGallery);$('#skinCategory').addEventListener('change',renderGallery);$('#galleryRefresh').onclick=()=>{galleryItems.sort(()=>Math.random()-.5);renderGallery()};
+
+
+/* Cape Studio: all cape files use the requested transparent 64x32 PNG format. */
+const capeCanvas=$('#capeCanvas'),capeCtx=capeCanvas.getContext('2d',{willReadFrequently:true});
+let capeTool='pencil',capePainting=false;
+function makeCapeTexture(base,accent,detail,pattern){
+ const c=document.createElement('canvas');c.width=64;c.height=32;const g=c.getContext('2d');
+ // Keep the texture transparent outside the painted cape panels; preserve 64x32 UV canvas.
+ const px=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+ // Main cape panel and side/edge panels in the 64x32 UV layout.
+ px(1,1,10,16,base);px(12,1,10,16,base);px(24,1,4,16,base);px(29,1,4,16,base);
+ px(1,1,10,1,accent);px(1,16,10,1,accent);px(12,1,10,1,accent);px(12,16,10,1,accent);
+ px(1,1,1,16,accent);px(10,1,1,16,accent);px(12,1,1,16,accent);px(21,1,1,16,accent);
+ if(pattern===0){px(4,4,4,1,detail);px(5,5,2,6,detail);px(4,11,4,1,detail);px(3,7,1,2,accent);px(8,7,1,2,accent)}
+ if(pattern===1){for(let y=3;y<15;y+=4)px(2,y,8,1,accent);px(5,3,2,12,detail)}
+ if(pattern===2){for(let i=0;i<6;i++){px(5-i,3+i*2,2+i*2,1,accent)}px(5,7,2,4,detail)}
+ if(pattern===3){px(3,4,6,8,accent);px(4,5,4,6,base);px(5,6,2,4,detail);px(2,13,8,1,accent)}
+ return c;
+}
+const capePresets=[
+{name:'Royal Gold',base:'#20202a',accent:'#d6ad55',detail:'#f4df9a',pattern:0},
+{name:'Frost Rune',base:'#24536b',accent:'#77d5e5',detail:'#e0fbff',pattern:2},
+{name:'Crimson',base:'#651e2a',accent:'#d94b55',detail:'#f2c4a5',pattern:1},
+{name:'Emerald',base:'#174c38',accent:'#65c28a',detail:'#d1f1bd',pattern:3},
+{name:'Void',base:'#171322',accent:'#8e63cf',detail:'#d8c2ff',pattern:2},
+{name:'Ocean',base:'#17416d',accent:'#4c9be8',detail:'#c4e9ff',pattern:1},
+{name:'Sunset',base:'#8b3d2c',accent:'#f0a14d',detail:'#ffe0a0',pattern:0},
+{name:'Rose',base:'#713b58',accent:'#e48bb5',detail:'#ffe0ed',pattern:3}
+];
+const capeItems=capePresets.map(p=>({...p,data:makeCapeTexture(p.base,p.accent,p.detail,p.pattern).toDataURL('image/png')}));
+function renderCapeGallery(){
+ const grid=$('#capeGalleryGrid');grid.innerHTML='';
+ capeItems.forEach(item=>{
+  const card=document.createElement('article');card.className='gallery-card';
+  const pv=document.createElement('div');pv.className='gallery-preview';pv.style.height='105px';
+  const img=document.createElement('img');img.src=item.data;img.alt=item.name+' cape texture';img.style.width='100%';img.style.height='90px';img.style.objectFit='contain';pv.append(img);
+  const info=document.createElement('div');info.className='gallery-info';
+  const name=document.createElement('strong');name.textContent=item.name;
+  const meta=document.createElement('small');meta.textContent='64 × 32 transparent PNG';
+  const actions=document.createElement('div');actions.className='actions';
+  const edit=document.createElement('button');edit.className='btn secondary';edit.textContent='Edit';edit.onclick=()=>loadCape(item.data);
+  const dl=document.createElement('button');dl.className='btn';dl.textContent='Download';dl.onclick=()=>downloadCape(item.data,item.name);
+  actions.append(edit,dl);info.append(name,meta,actions);card.append(pv,info);grid.append(card);
+ });
+}
+function loadCape(data){const im=new Image();im.onload=()=>{capeCtx.clearRect(0,0,64,32);capeCtx.drawImage(im,0,0,64,32)};im.src=data}
+function downloadCape(data,name='minecraft-cape'){const a=document.createElement('a');a.href=data;a.download=(name.toLowerCase().replace(/[^a-z0-9-_]+/g,'-')||'minecraft-cape')+'.png';a.click()}
+$('#capeExportBtn').onclick=()=>downloadCape(capeCanvas.toDataURL('image/png'),'edited-cape-64x32');
+$('#capeImportBtn').onclick=()=>$('#capeFileInput').click();
+$('#capeFileInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{capeCtx.clearRect(0,0,64,32);capeCtx.drawImage(im,0,0,64,32);URL.revokeObjectURL(im.src);e.target.value=''};im.onerror=()=>alert('Please choose a valid PNG cape texture.');im.src=URL.createObjectURL(f)};
+$('[data-cape-tool]').forEach(b=>b.onclick=()=>{capeTool=b.dataset.capeTool;$('[data-cape-tool]').forEach(x=>x.classList.toggle('active',x===b))});
+$('#capeClearBtn').onclick=()=>capeCtx.clearRect(0,0,64,32);
+function capePaint(e){const r=capeCanvas.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*64),y=Math.floor((e.clientY-r.top)/r.height*32);if(x<0||x>63||y<0||y>31)return;capeCtx.fillStyle=capeTool==='eraser'?'#00000000':$('#capeColor').value;if(capeTool==='eraser')capeCtx.clearRect(x,y,1,1);else capeCtx.fillRect(x,y,1,1)}
+capeCanvas.addEventListener('pointerdown',e=>{capePainting=true;capeCanvas.setPointerCapture(e.pointerId);capePaint(e)});
+capeCanvas.addEventListener('pointermove',e=>{if(capePainting)capePaint(e)});
+['pointerup','pointercancel'].forEach(n=>capeCanvas.addEventListener(n,()=>capePainting=false));
+renderCapeGallery();
 
 function defaultSkin(){ctx.clearRect(0,0,64,64);ctx.fillStyle='#c49a55';ctx.fillRect(8,8,8,8);ctx.fillStyle='#e7c48b';ctx.fillRect(8,8,8,3);ctx.fillStyle='#3b3026';ctx.fillRect(8,13,8,3);ctx.fillStyle='#e5bb83';ctx.fillRect(20,20,8,12);ctx.fillStyle='#22252b';ctx.fillRect(20,32,8,4);ctx.fillRect(4,20,4,12);ctx.fillRect(4,32,4,4);ctx.fillRect(44,20,4,12);ctx.fillRect(44,32,4,4);ctx.fillStyle='#b58a51';ctx.fillRect(0,0,64,64);ctx.fillStyle='#e5bb83';ctx.fillRect(8,8,8,8);ctx.fillStyle='#332b25';ctx.fillRect(10,11,2,2);ctx.fillRect(14,11,2,2);ctx.fillRect(11,14,4,1);ctx.fillStyle='#b58a51';ctx.fillRect(20,20,8,12);ctx.fillStyle='#303844';ctx.fillRect(20,32,8,4);ctx.fillRect(4,20,4,12);ctx.fillRect(44,20,4,12);ctx.fillRect(4,32,4,4);ctx.fillRect(44,32,4,4);ctx.fillStyle='#e5bb83';ctx.fillRect(4,20,4,12);ctx.fillRect(44,20,4,12);ctx.fillStyle='#303844';ctx.fillRect(4,32,4,4);ctx.fillRect(44,32,4,4);ctx.fillStyle='#252a34';ctx.fillRect(20,36,4,12);ctx.fillRect(24,36,4,12);ctx.fillStyle='#b58a51';ctx.fillRect(32,0,8,8);ctx.fillRect(0,0,8,8)}
 function snapshot(){history.push(ctx.getImageData(0,0,64,64));if(history.length>60)history.shift();redoStack=[]}
