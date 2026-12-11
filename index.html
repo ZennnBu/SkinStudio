@@ -131,10 +131,11 @@ function wireColorWheel(wheelId,inputId,hexId){
  input.addEventListener('input',()=>{const m=input.value.match(/^#(..)(..)(..)$/);if(!m)return;const [rr,gg,bb]=m.slice(1).map(x=>parseInt(x,16)/255),mx=Math.max(rr,gg,bb),mn=Math.min(rr,gg,bb),d=mx-mn;val=mx;sat=mx?d/mx:0;if(d){if(mx===rr)hue=60*(((gg-bb)/d)%6);else if(mx===gg)hue=60*((bb-rr)/d+2);else hue=60*((rr-gg)/d+4)}sync()});
  sync();
 }
-wireColorWheel('skinColorWheel','colorPicker','hexColor');
-wireColorWheel('capeColorWheel','capeColor',null);
 const colors=['#171717','#373737','#777777','#eeeeee','#8c2525','#d34c35','#d98a42','#e4c66a','#536f43','#8fb36a','#397b9b','#7bb9cf','#393b75','#7662a6','#bd83a9','#e8c5a1','#79543c','#b18a61','#f2d8b0','#24202b','#c49a55','#f0d28b','#ffffff','#000000'];
 let selectedColor='#c49a55',tool='pencil',painting=false,history=[],redoStack=[],model='classic',currentName='My Minecraft Skin',saved=loadSaved();
+wireColorWheel('skinColorWheel','colorPicker','hexColor');
+wireColorWheel('capeColorWheel','capeColor',null);
+
 function loadSaved(){try{return JSON.parse(localStorage.getItem('skinstudio-skins')||'[]')}catch{return[]}}
 function storeSaved(){localStorage.setItem('skinstudio-skins',JSON.stringify(saved))}
 
