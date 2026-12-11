@@ -242,13 +242,13 @@ function renderCapeGallery(){
   actions.append(edit,dl);info.append(name,meta,actions);card.append(pv,info);grid.append(card);
  });
 }
-function loadCape(data){const im=new Image();im.onload=()=>{capeCtx.clearRect(0,0,64,32);capeCtx.drawImage(im,0,0);refreshCapeZoom()};im.src=data}
+function loadCape(data){const im=new Image();im.onload=()=>{capeCtx.clearRect(0,0,64,32);capeCtx.drawImage(im,0,0);if(capeTexture)capeTexture.needsUpdate=true;refreshCapeZoom()};im.src=data}
 function downloadCape(data,name='minecraft-cape'){const a=document.createElement('a');a.href=data;a.download=(name.toLowerCase().replace(/[^a-z0-9-_]+/g,'-')||'minecraft-cape')+'.png';a.click()}
 $('#capeExportBtn').onclick=()=>downloadCape(capeCanvas.toDataURL('image/png'),'edited-cape-64x32');
 $('#capeImportBtn').onclick=()=>$('#capeFileInput').click();
-$('#capeFileInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),url=URL.createObjectURL(f);im.onload=()=>{if(im.width!==64||im.height!==32){alert('Cape PNG must be exactly 64×32 pixels.');URL.revokeObjectURL(url);e.target.value='';return}capeCtx.clearRect(0,0,64,32);capeCtx.drawImage(im,0,0);URL.revokeObjectURL(url);e.target.value=''};im.onerror=()=>{alert('Invalid PNG cape.');URL.revokeObjectURL(url);e.target.value=''};im.src=url};
+$('#capeFileInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),url=URL.createObjectURL(f);im.onload=()=>{if(im.width!==64||im.height!==32){alert('Cape PNG must be exactly 64×32 pixels.');URL.revokeObjectURL(url);e.target.value='';return}capeCtx.clearRect(0,0,64,32);capeCtx.drawImage(im,0,0);if(capeTexture)capeTexture.needsUpdate=true;URL.revokeObjectURL(url);e.target.value=''};im.onerror=()=>{alert('Invalid PNG cape.');URL.revokeObjectURL(url);e.target.value=''};im.src=url};
 $('[data-cape-tool]').forEach(b=>b.onclick=()=>{capeTool=b.dataset.capeTool;$('[data-cape-tool]').forEach(x=>x.classList.toggle('active',x===b))});
-$('#capeClearBtn').onclick=()=>capeCtx.clearRect(0,0,64,32);
+$('#capeClearBtn').onclick=()=>{capeCtx.clearRect(0,0,64,32);if(capeTexture)capeTexture.needsUpdate=true};
 function capePaint(e){const r=capeCanvas.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*64),y=Math.floor((e.clientY-r.top)/r.height*32);if(x<0||x>63||y<0||y>31)return;if(capeTool==='eraser')capeCtx.clearRect(x,y,1,1);else{capeCtx.fillStyle=$('#capeColor').value;capeCtx.fillRect(x,y,1,1)}if(capeTexture)capeTexture.needsUpdate=true}
 capeCanvas.addEventListener('pointerdown',e=>{capePainting=true;capeCanvas.setPointerCapture(e.pointerId);capePaint(e)});
 capeCanvas.addEventListener('pointermove',e=>{if(capePainting)capePaint(e)});
