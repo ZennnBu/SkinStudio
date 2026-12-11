@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05080b"><title>SkinStudio — Minecraft Skin Creator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05080b;--panel:#0b1117;--panel2:#101922;--line:#183746;--gold:#00d9ff;--gold2:#8af0ff;--muted:#8297a3;--text:#eafaff;--green:#69e6c0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#06202a 0,transparent 42%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:0 26px}.top{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #102b35}.brand{display:flex;align-items:center;gap:12px;font:700 21px 'Space Grotesk';letter-spacing:-.7px}.logo{width:38px;height:38px;border:1px solid #00aeca;border-radius:11px;display:grid;place-items:center;color:var(--gold2);background:linear-gradient(145deg,#0b2630,#05090c);font:700 15px 'Space Grotesk';box-shadow:0 0 24px #00d9ff24}.brand span{color:var(--gold)}.topright{display:flex;align-items:center;gap:12px}.pill{border:1px solid var(--line);border-radius:30px;padding:8px 12px;color:var(--muted);font-size:12px}.nav{display:flex;gap:6px;padding:20px 0}.nav button{background:transparent;border:0;color:var(--muted);padding:10px 15px;border-radius:9px;font-weight:600}.nav button.active,.nav button:hover{background:#082b36;color:var(--gold2)}.page{display:none}.page.active{display:block}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:22px 0 26px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--gold);font-weight:700}.hero h1{font:700 clamp(30px,5vw,48px) 'Space Grotesk';letter-spacing:-1.7px;margin:8px 0}.hero p{color:var(--muted);margin:0;max-width:620px;line-height:1.6}.btn{border:1px solid #5f4a22;background:linear-gradient(135deg,#00d9ff,#008eaa);color:#031016;border-radius:10px;padding:11px 16px;font-weight:700;box-shadow:0 5px 22px #00d9ff25}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:#0c151b;color:var(--gold2);border-color:var(--line);box-shadow:none}.btn.ghost{background:transparent;color:var(--muted);border-color:var(--line);box-shadow:none}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{border:1px solid var(--line);border-radius:15px;padding:20px;background:linear-gradient(145deg,#0c151b,#080e13);min-height:150px}.feature .ico{font-size:22px;color:var(--gold)}.feature h3{font:600 17px 'Space Grotesk';margin:14px 0 6px}.feature p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:30px 0 14px}.sectionhead h2{font:600 20px 'Space Grotesk';margin:0}.empty{border:1px dashed #1c3944;border-radius:14px;padding:32px;text-align:center;color:var(--muted);grid-column:1/-1}.editor-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr);gap:16px;padding-bottom:35px}.panel{background:linear-gradient(145deg,#0d151c,#080e13);border:1px solid var(--line);border-radius:15px;overflow:hidden}.panelhead{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.panelhead h3{margin:0;font:600 15px 'Space Grotesk'}.sub{color:var(--muted);font-size:12px}.canvas-wrap{padding:18px;display:grid;place-items:center;min-height:370px;background:radial-gradient(ellipse,#0b2630 0,transparent 65%)}#skinCanvas{width:min(100%,420px);height:auto;aspect-ratio:1;image-rendering:pixelated;background:#0b1920;border:1px solid #176073;touch-action:none;cursor:crosshair}.tools{display:flex;flex-wrap:wrap;gap:7px;padding:12px 16px;border-top:1px solid var(--line)}.tool{border:1px solid var(--line);background:#0d1b22;color:#c7c0b1;padding:8px 10px;border-radius:8px;font-size:12px}.tool.active{border-color:#00bcd8;color:var(--gold2);background:#092a35}.controls{padding:15px;display:grid;gap:15px}.controlgroup label{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:9px}.palette{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}.swatch{height:27px;border-radius:7px;border:2px solid #ffffff18}.swatch.selected{outline:2px solid var(--gold);outline-offset:2px}.colorline{display:flex;gap:9px;align-items:center}.colorline input{width:43px;height:36px;background:none;border:0;padding:0}.colorline input[type=text]{flex:1;background:#050b10;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px}.select{background:#071118;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px;width:100%}.preview{height:340px;position:relative;background:radial-gradient(ellipse at center,#0b3442,#080f15 65%)}#view3d{width:100%;height:100%;display:block;touch-action:none}.previewtag{position:absolute;left:13px;top:13px;background:#05080bcc;border:1px solid #176073;border-radius:20px;padding:6px 9px;color:var(--gold2);font-size:10px}.previewactions{display:flex;gap:7px;padding:12px}.previewactions button{flex:1}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{padding:10px 13px}.gallery-tools{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 20px}.gallery-tools input,.gallery-tools select{background:#09131a;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;min-width:160px}.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;padding-bottom:38px}.gallery-card{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#080f15}.gallery-preview{height:155px;display:grid;place-items:center;background:radial-gradient(#0a2a36,#080f15)}.gallery-preview img{height:145px;width:100%;object-fit:contain;image-rendering:pixelated}.gallery-info{padding:12px}.gallery-info strong{display:block;font-size:14px}.gallery-info small{color:var(--muted)}.gallery-info .actions{margin-top:10px}.gallery-info .actions button{flex:1;padding:8px 5px;font-size:11px}.saved-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:13px;padding-bottom:40px}.skin-card{border:1px solid var(--line);border-radius:13px;background:#080f15;overflow:hidden}.skin-thumb{height:130px;display:grid;place-items:center;background:radial-gradient(#0a2a36,#080f15)}.skin-thumb img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}.skin-info{padding:11px}.skin-info strong{display:block;font-size:13px}.skin-info small{color:var(--muted)}.skin-info button{margin-top:9px;width:100%}.footer{border-top:1px solid var(--line);padding:20px 0;color:#6f695c;font-size:11px;display:flex;justify-content:space-between;gap:10px}.notice{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none!important}@media(max-width:850px){.editor-layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.shell{padding:0 14px}.top{height:65px}.topright .pill{display:none}.nav{overflow:auto}.nav button{white-space:nowrap}.preview{height:300px}}@media(min-width:851px){.editor-layout .rightcol{display:grid;align-content:start;gap:15px}}
+
+/* Original UV-grid editor details */
+#skinCanvas{background-color:#07151d;background-image:linear-gradient(#17435466 1px,transparent 1px),linear-gradient(90deg,#17435466 1px,transparent 1px);background-size:6.25% 6.25%}
+#capeCanvas{background-color:#07151d!important;background-image:linear-gradient(45deg,#102832 25%,transparent 25%),linear-gradient(-45deg,#102832 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#102832 75%),linear-gradient(-45deg,transparent 75%,#102832 75%),linear-gradient(#17435455 1px,transparent 1px),linear-gradient(90deg,#17435455 1px,transparent 1px)!important;background-size:16px 16px,16px 16px,16px 16px,16px 16px,3.125% 6.25%,3.125% 6.25%!important;background-position:0 0,0 8px,8px -8px,-8px 0,0 0,0 0!important;border-color:#087b94!important}
+.cape-preview{height:340px;overflow:hidden}
+#cape3D{width:100%;height:100%;display:block;touch-action:none}
+/* Studio redesign: mobile-first model workspace */
+.studio-page{padding-bottom:28px}
+.studio-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 18px}
+.studio-heading h1{font:700 clamp(25px,4vw,36px) 'Space Grotesk';margin:5px 0}
+.studio-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px;background:#07141c;border:1px solid #155064;border-radius:13px;margin-bottom:12px}
+.studio-toolbar .tool{display:flex;align-items:center;justify-content:center;gap:6px;min-height:39px;padding:8px 11px}
+.studio-toolbar .tool span{font-size:11px}
+.studio-toolbar i{height:25px;border-left:1px solid #1a4555;margin:0 3px}
+.zoom-tool{font-size:11px}.zoom-tool input{width:78px;accent-color:#00dfff}
+.studio-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,310px);gap:12px;align-items:start}
+.stage-main,.color-panel,.studio-options{border:1px solid #155064;border-radius:14px;background:linear-gradient(145deg,#0a1b24,#050d12);overflow:hidden}
+.stage-caption{display:flex;justify-content:space-between;gap:8px;padding:12px 14px;color:#9af3ff;font-size:10px;font-weight:800;letter-spacing:1.1px}
+.stage-caption span+span{color:#7897a4;font-weight:500;letter-spacing:0;text-align:right}
+.studio-preview{height:min(62vh,590px);min-height:340px;background:radial-gradient(ellipse at center,#0b3442,#050d13 70%)}
+.studio-preview #view3d,.studio-preview #cape3D{width:100%;height:100%;display:block;touch-action:none}
+.studio-preview .previewtag{display:none}
+.studio-side{display:grid;gap:12px}
+.color-panel{padding-bottom:14px}
+.color-wheel{--hue:200deg;position:relative;width:min(100%,230px);aspect-ratio:1;margin:6px auto 15px;border-radius:50%;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);display:grid;place-items:center;touch-action:pan-y;cursor:crosshair}
+.color-wheel:before{content:"";position:absolute;inset:13%;border-radius:50%;background:#08131a}
+.sv-square{position:relative;z-index:1;width:55%;height:55%;border-radius:5px;background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff, hsl(var(--hue),100%,50%));border:1px solid #ffffff55;touch-action:none}
+.sv-knob{position:absolute;left:75%;top:75%;width:12px;height:12px;border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #111;transform:translate(-50%,-50%)}
+.colorline{justify-content:center;padding:0 14px 12px}
+.colorline input[type=color]{width:42px;height:38px;border:1px solid #155064;border-radius:9px;background:#06121a;padding:3px}
+.colorline input[type=text]{min-width:0}
+.color-panel .controlgroup{padding:0 14px}
+.studio-options .controls{gap:12px}
+.texture-drawer{margin-top:12px;border:1px solid #155064;border-radius:13px;background:#07131b;overflow:hidden}
+.texture-drawer summary{cursor:pointer;padding:15px;color:#dffaff;font-weight:700;list-style:none}
+.texture-drawer summary::-webkit-details-marker{display:none}
+.texture-drawer summary:after{content:"＋";float:right;color:#00dfff}
+.texture-drawer[open] summary:after{content:"−"}
+.texture-drawer summary span{display:block;color:#7897a4;font-size:11px;font-weight:400;margin-top:4px}
+.texture-drawer .canvas-wrap{min-height:0;padding:16px;overflow:auto}
+#skinCanvas{width:min(100%,512px);height:auto;aspect-ratio:1;image-rendering:pixelated;touch-action:none;background-color:#061720;background-image:linear-gradient(#17435466 1px,transparent 1px),linear-gradient(90deg,#17435466 1px,transparent 1px);background-size:6.25% 6.25%}
+#capeCanvas{width:min(100%,640px);height:auto;aspect-ratio:2;image-rendering:pixelated;touch-action:none;background-color:#07151d!important;background-image:linear-gradient(45deg,#102832 25%,transparent 25%),linear-gradient(-45deg,#102832 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#102832 75%),linear-gradient(-45deg,transparent 75%,#102832 75%),linear-gradient(#17435455 1px,transparent 1px),linear-gradient(90deg,#17435455 1px,transparent 1px)!important;background-size:16px 16px,16px 16px,16px 16px,16px 16px,3.125% 6.25%,3.125% 6.25%!important;border:1px solid #087b94}
+.cape-canvas-wrap{min-height:0!important}
+@media(max-width:760px){
+ .shell{padding:0 10px}.studio-heading{align-items:flex-start;flex-direction:column}.studio-heading .actions{width:100%}.studio-heading .actions button{flex:1}
+ .studio-toolbar{gap:5px;padding:7px}.studio-toolbar .tool{padding:8px 9px;min-height:38px}.studio-toolbar .tool span{display:none}.studio-toolbar i{margin:0 1px}
+ .studio-stage{grid-template-columns:1fr;gap:10px}.studio-preview{height:48vh;min-height:300px;max-height:480px}
+ .studio-side{grid-template-columns:1fr}.color-wheel{width:min(66vw,230px);margin:4px auto 12px}
+ .studio-options .controls{grid-template-columns:1fr 1fr}.studio-options .actions{grid-column:1/-1}
+ .studio-options .notice{grid-column:1/-1}
+}
+@media(min-width:761px){.studio-side{position:sticky;top:12px}}
+/* SkinStudio cyan theme override */
+:root{--bg:#03070a;--panel:#071219;--panel2:#0b1c25;--line:#155064;--gold:#00dfff;--gold2:#9af3ff;--muted:#8ba7b2;--text:#e9fbff;--green:#69e6c0}
+body{background:radial-gradient(ellipse at 50% -20%,#063342 0,transparent 48%),var(--bg);color:var(--text)}
+.logo{border-color:#00c8e8;color:#9af3ff;box-shadow:0 0 18px #00dfff30}
+.nav button.active,.nav button:hover{background:#06303d;color:#9af3ff}
+.btn{border-color:#00cbe8;background:linear-gradient(135deg,#00e5ff,#0099b8);color:#001116;box-shadow:0 5px 22px #00dfff30}
+.btn.secondary{background:#081923;color:#9af3ff;border-color:#155064}
+.btn.ghost,.tool{border-color:#155064}
+.tool{background:#0a1d27;color:#d4f8ff}
+.tool.active{border-color:#00dfff;color:#9af3ff;background:#06303d}
+.feature,.panel{background:linear-gradient(145deg,#0a1b24,#050d12);border-color:#155064}
+.preview{background:radial-gradient(ellipse at center,#084354,#050d13 65%)}
+#view3d{background:transparent}
+.gallery-card,.skin-card{background:#06121a;border-color:#155064}
+.gallery-preview,.skin-thumb{background:radial-gradient(#0a3442,#050d13)}
+#skinCanvas,#capeCanvas{background:#061720;border-color:#087b94}
+.pill{border-color:#155064}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand"><div class="logo">SS</div>Skin<span>Studio</span></div><div class="topright"><div class="pill">MINECRAFT SKIN CREATOR</div><button class="btn" id="topCreate">＋ Create skin</button></div></header>
+<nav class="nav"><button class="active" data-page="home">⌂ &nbsp;Home</button><button data-page="editor">✎ &nbsp;Skin editor</button><button data-page="capes">◈ &nbsp;Capes</button><button data-page="library">▦ &nbsp;My skins</button><button data-page="gallery">✦ &nbsp;Skin suggestions</button></nav>
+<main>
+<section class="page active" id="home">
+<div class="hero"><div><div class="eyebrow">Your creativity, block by block</div><h1>Design your next <span style="color:var(--gold)">Minecraft</span> look.</h1><p>Create custom character skins with a pixel editor, preview them in 3D, and export a Minecraft-compatible PNG — right in your browser.</p></div><button class="btn" id="heroCreate">Start creating&nbsp; →</button></div>
+<div class="cards"><article class="feature"><div class="ico">▦</div><h3>Pixel-perfect 2D editor</h3><p>Draw, erase, fill, sample colors and work pixel by pixel on a 64×64 skin canvas.</p></article><article class="feature"><div class="ico">◈</div><h3>Live 3D preview</h3><p>Rotate your character and see your design update as you edit.</p></article><article class="feature"><div class="ico">⇧</div><h3>Export anywhere</h3><p>Import PNG skins and export your finished 64×64 design to your device.</p></article></div>
+<div class="sectionhead"><h2>Recent creations</h2><button class="btn secondary" id="viewLibrary">View library →</button></div><div class="saved-grid" id="recentGrid"><div class="empty">Your creations will appear here. Start with your first skin!</div></div>
+</section>
+<section class="page studio-page" id="editor">
+<div class="studio-heading"><div><div class="eyebrow">PIXEL WORKSPACE / 64 × 64</div><h1>Skin <span style="color:var(--gold)">Editor</span></h1></div><div class="actions"><button class="btn secondary" id="importBtn">Import PNG</button><button class="btn" id="exportBtn">Download skin</button><input id="fileInput" type="file" accept="image/png" class="hidden"></div></div>
+<div class="studio-toolbar" aria-label="Skin editing tools">
+<button class="tool active" data-tool="pencil" title="Pencil">✎ <span>Pencil</span></button><button class="tool" data-tool="eraser" title="Eraser">▱ <span>Eraser</span></button><button class="tool" data-tool="fill" title="Fill">▧ <span>Fill</span></button><button class="tool" data-tool="picker" title="Color picker">⌖ <span>Picker</span></button><i></i><button class="tool" id="undoBtn" title="Undo">↶ <span>Undo</span></button><button class="tool" id="redoBtn" title="Redo">↷ <span>Redo</span></button><button class="tool" id="clearBtn" title="Clear">⌫ <span>Clear</span></button><i></i><label class="tool zoom-tool">Zoom <input id="skinZoom" type="range" min="1" max="4" value="1"><span id="skinZoomLabel">1×</span></label>
+</div>
+<div class="studio-stage">
+<div class="stage-main"><div class="stage-caption"><span>3D CHARACTER PREVIEW</span><span>Drag to rotate · Live update</span></div><div class="preview studio-preview"><canvas id="view3d"></canvas><span class="previewtag">LIVE MODEL</span></div><div class="previewactions"><button class="btn secondary" id="resetView">Reset view</button><button class="btn secondary" id="rotateBtn">Auto rotate: Off</button></div></div>
+<aside class="studio-side"><div class="color-panel"><div class="stage-caption"><span>COLOR PICKER</span><span id="selectedHex">#C49A55</span></div><div class="color-wheel" id="skinColorWheel" role="application" aria-label="Color wheel"><div class="sv-square"><span class="sv-knob"></span></div></div><div class="colorline"><input type="color" id="colorPicker" value="#c49a55" aria-label="Selected color"><input type="text" id="hexColor" value="#C49A55" maxlength="7" aria-label="Hex color"></div><div class="controlgroup"><label>Quick colors</label><div class="palette" id="palette"></div></div></div>
+<div class="panel studio-options"><div class="controls"><div class="controlgroup"><label>Character model</label><select class="select" id="modelSelect"><option value="classic">Steve · Classic</option><option value="slim">Alex · Slim</option></select></div><div class="controlgroup"><label>Skin name</label><input class="select" id="skinName" value="My Minecraft Skin" maxlength="40"></div><div class="actions"><button class="btn" id="saveBtn">Save skin</button><button class="btn secondary" id="newBtn">New</button></div></div></div></aside>
+</div>
+<details class="texture-drawer"><summary>2D UV texture map <span>Open to edit individual pixels · 64 × 64</span></summary><div class="canvas-wrap"><canvas id="skinCanvas" width="64" height="64"></canvas></div><p class="notice">Draw directly on the texture map. Changes appear on the 3D character.</p></details>
+</section>
+<section class="page studio-page" id="capes">
+<div class="studio-heading"><div><div class="eyebrow">CAPE WORKSPACE / 64 × 32</div><h1>Cape <span style="color:var(--gold)">Studio</span></h1></div><div class="actions"><button class="btn secondary" id="capeImportBtn">Import PNG</button><button class="btn" id="capeExportBtn">Download cape</button><input id="capeFileInput" type="file" accept="image/png" class="hidden"></div></div>
+<div class="studio-toolbar" aria-label="Cape editing tools"><button class="tool active" data-cape-tool="pencil">✎ <span>Pencil</span></button><button class="tool" data-cape-tool="eraser">▱ <span>Eraser</span></button><button class="tool" id="capeClearBtn">⌫ <span>Clear</span></button><i></i><label class="tool zoom-tool">Zoom <input id="capeZoom" type="range" min="1" max="4" value="1"><span id="capeZoomLabel">1×</span></label></div>
+<div class="studio-stage"><div class="stage-main"><div class="stage-caption"><span>3D CAPE PREVIEW</span><span>Drag to rotate · Live texture</span></div><div class="preview studio-preview cape-preview"><canvas id="cape3D"></canvas><span class="previewtag">LIVE CAPE</span></div><div class="previewactions"><button class="btn secondary" id="capeResetView">Reset view</button><button class="btn secondary" id="capeSwing">Cape sway: On</button></div></div>
+<aside class="studio-side"><div class="color-panel"><div class="stage-caption"><span>COLOR PICKER</span><span id="capeSelectedHex">#D6AD55</span></div><div class="color-wheel" id="capeColorWheel" role="application" aria-label="Cape color wheel"><div class="sv-square"><span class="sv-knob"></span></div></div><div class="colorline"><input type="color" id="capeColor" value="#d6ad55" aria-label="Cape color"></div><p class="notice">Choose a hue, then tap inside the square to adjust shade.</p></div><div class="panel studio-options"><div class="panelhead"><h3>Original cape designs</h3><span class="sub">Tap to edit</span></div><div class="gallery-grid" id="capeGalleryGrid" style="padding:12px;grid-template-columns:repeat(2,minmax(0,1fr))"></div></div></aside></div>
+<details class="texture-drawer"><summary>2D cape texture map <span>Transparent PNG · 64 × 32</span></summary><div class="canvas-wrap cape-canvas-wrap"><canvas id="capeCanvas" width="64" height="32"></canvas></div><p class="notice">The exported cape stays a transparent 64 × 32 PNG.</p></details>
+</section>
+<section class="page" id="library"><div class="hero"><div><div class="eyebrow">Your collection</div><h1>My <span style="color:var(--gold)">Skins</span></h1><p>Saved designs live here, ready to edit or export.</p></div><button class="btn" id="libraryCreate">＋ New skin</button></div><div class="saved-grid" id="libraryGrid"><div class="empty">No saved skins yet. Create one in the editor.</div></div></section>
+<section class="page" id="gallery"><div class="hero"><div><div class="eyebrow">Find your next look</div><h1>Skin <span style="color:var(--gold)">Suggestions</span></h1><p>Browse ready-made Minecraft skins. Preview one in the editor, customize it, or download its PNG.</p></div><button class="btn secondary" id="galleryRefresh">↻ Refresh picks</button></div><div class="gallery-tools"><input id="skinSearch" type="search" placeholder="Search skins..."><select id="skinCategory"><option value="all">All categories</option><option value="PvP">PvP</option><option value="Hoodie">Hoodie</option><option value="Fantasy">Fantasy</option><option value="Cute">Cute</option><option value="Classic">Classic</option><option value="Gamer">Gamer</option></select></div><div class="sectionhead"><h2>Recommended for players</h2><span class="sub" id="galleryCount"></span></div><div class="gallery-grid" id="galleryGrid"></div><p class="notice">These are original sample skins made inside SkinStudio. Choose “Use skin” to open one in the editor. Downloaded PNG files can be imported through Minecraft’s skin settings.</p></section>
+</main>
+<footer class="footer"><span>SkinStudio · Independent Minecraft skin creation tool</span><span>Not affiliated with Mojang or Microsoft.</span></footer>
+</div>
+<script type="module">
+let THREE=null;const threeReady=import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then(mod=>{THREE=mod;return mod}).catch(err=>{console.warn('3D preview unavailable; editor remains usable.',err);return null});
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const canvas=$('#skinCanvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.imageSmoothingEnabled=false;
+/* Interactive hue ring + saturation/value square shared by skin and cape. */
+function wireColorWheel(wheelId,inputId,hexId){
+ const wheel=document.getElementById(wheelId),input=document.getElementById(inputId),hex=hexId?document.getElementById(hexId):null;
+ if(!wheel||!input)return;
+ let hue=195,sat=0.72,val=0.78,dragTarget='';
+ const hsvToHex=(h,ss,v)=>{const f=n=>{const k=(n+h/60)%6;return Math.round(255*v*(1-ss*Math.max(0,Math.min(k,4-k,1)))).toString(16).padStart(2,'0')};return '#'+f(5)+f(3)+f(1)};
+ const sync=()=>{const col=hsvToHex(hue,sat,val);input.value=col;if(hex)hex.value=col.toUpperCase();wheel.style.setProperty('--hue',hue+'deg');const knob=wheel.querySelector('.sv-knob');knob.style.left=(sat*100)+'%';knob.style.top=((1-val)*100)+'%';const label=document.getElementById(wheelId==='skinColorWheel'?'selectedHex':'capeSelectedHex');if(label)label.textContent=col.toUpperCase();if(wheelId==='skinColorWheel'&&typeof selectedColor!=='undefined'){selectedColor=col;updatePalette()}};
+ const pick=(e,kind)=>{const r=wheel.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));if(kind==='hue'){const dx=x-.5,dy=y-.5;hue=(Math.atan2(dy,dx)*180/Math.PI+90+360)%360}else{sat=x;val=1-y}sync()};
+ wheel.addEventListener('pointerdown',e=>{const r=wheel.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;dragTarget=(Math.hypot(x-.5,y-.5)>.39)?'hue':'sv';wheel.setPointerCapture(e.pointerId);pick(e,dragTarget)});
+ wheel.addEventListener('pointermove',e=>{if(e.buttons&&dragTarget)pick(e,dragTarget)});
+ wheel.addEventListener('pointerup',()=>dragTarget='');wheel.addEventListener('pointercancel',()=>dragTarget='');
+ input.addEventListener('input',()=>{const m=input.value.match(/^#(..)(..)(..)$/);if(!m)return;const [rr,gg,bb]=m.slice(1).map(x=>parseInt(x,16)/255),mx=Math.max(rr,gg,bb),mn=Math.min(rr,gg,bb),d=mx-mn;val=mx;sat=mx?d/mx:0;if(d){if(mx===rr)hue=60*(((gg-bb)/d)%6);else if(mx===gg)hue=60*((bb-rr)/d+2);else hue=60*((rr-gg)/d+4)}sync()});
+ sync();
+}
+const colors=['#171717','#373737','#777777','#eeeeee','#8c2525','#d34c35','#d98a42','#e4c66a','#536f43','#8fb36a','#397b9b','#7bb9cf','#393b75','#7662a6','#bd83a9','#e8c5a1','#79543c','#b18a61','#f2d8b0','#24202b','#c49a55','#f0d28b','#ffffff','#000000'];
+let selectedColor='#c49a55',tool='pencil',painting=false,history=[],redoStack=[],model='classic',currentName='My Minecraft Skin',saved=loadSaved();
+wireColorWheel('skinColorWheel','colorPicker','hexColor');
+wireColorWheel('capeColorWheel','capeColor',null);
+
+function loadSaved(){try{return JSON.parse(localStorage.getItem('skinstudio-skins')||'[]')}catch{return[]}}
+function storeSaved(){localStorage.setItem('skinstudio-skins',JSON.stringify(saved))}
+
+const galleryDefinitions=[
+{name:'Shadow PvP',category:'PvP',base:'#24232d',accent:'#a64c55',detail:'#e0c5a0',hair:'#111116',style:0},
+{name:'Golden Hoodie',category:'Hoodie',base:'#a8792d',accent:'#e0bd65',detail:'#f0d8a8',hair:'#33251b',style:1},
+{name:'Frost Knight',category:'Fantasy',base:'#477b9c',accent:'#b8e0e8',detail:'#e7edf0',hair:'#d5e6ed',style:2},
+{name:'Cherry Cute',category:'Cute',base:'#d78eac',accent:'#f2c4d5',detail:'#f7e6da',hair:'#58384a',style:3},
+{name:'Classic Adventurer',category:'Classic',base:'#547b4a',accent:'#9bb56c',detail:'#d9b58c',hair:'#493322',style:4},
+{name:'Neon Gamer',category:'Gamer',base:'#33304f',accent:'#47c7c0',detail:'#d9c9ad',hair:'#191925',style:5},
+{name:'Ember Mage',category:'Fantasy',base:'#8c3e2d',accent:'#e5a34b',detail:'#e9c9a0',hair:'#3a211b',style:6},
+{name:'Mint Hoodie',category:'Hoodie',base:'#579b87',accent:'#a9dfc4',detail:'#e8d8c5',hair:'#493a31',style:7},
+{name:'Violet PvP',category:'PvP',base:'#51417c',accent:'#ad8de0',detail:'#e6d8c9',hair:'#24202f',style:8},
+{name:'Sunny Friend',category:'Cute',base:'#e0b94e',accent:'#f4df8c',detail:'#f1d4ad',hair:'#70462e',style:9},
+{name:'Iron Explorer',category:'Classic',base:'#68717b',accent:'#b7c0c8',detail:'#d9bd9b',hair:'#393b40',style:10},
+{name:'Pixel Racer',category:'Gamer',base:'#b54c38',accent:'#f2c34e',detail:'#ead1b1',hair:'#29232b',style:11},{name:'Arctic Scout',category:'Fantasy',base:'#d9e8ed',accent:'#5799b5',detail:'#f5f7f5',hair:'#455b6a',style:2},{name:'Crimson Ninja',category:'PvP',base:'#711f32',accent:'#d94d55',detail:'#ead1bb',hair:'#17131a',style:0},{name:'Forest Ranger',category:'Classic',base:'#365b3d',accent:'#9ab66a',detail:'#d7bd91',hair:'#3a2a20',style:4},{name:'Lavender Dream',category:'Cute',base:'#9d82c5',accent:'#d9b8ed',detail:'#f2e5ef',hair:'#493650',style:3},{name:'Circuit Breaker',category:'Gamer',base:'#202b38',accent:'#47d7c6',detail:'#c4f4ed',hair:'#111820',style:5},{name:'Desert Nomad',category:'Classic',base:'#a66e3d',accent:'#e1b96c',detail:'#f0d8ae',hair:'#49301f',style:10},{name:'Ocean Hoodie',category:'Hoodie',base:'#23617b',accent:'#70c5d7',detail:'#d5edf0',hair:'#25313c',style:7},{name:'Solar Knight',category:'Fantasy',base:'#9a6828',accent:'#f2d36b',detail:'#fff0c4',hair:'#49301b',style:6},{name:'Mono PvP',category:'PvP',base:'#383b42',accent:'#b7bdc7',detail:'#e6e8ec',hair:'#17191e',style:8},{name:'Peach Pixel',category:'Cute',base:'#d78b72',accent:'#f4c4a7',detail:'#f8e5d5',hair:'#64413b',style:9},{name:'Violet Circuit',category:'Gamer',base:'#493568',accent:'#a88be8',detail:'#e2d9f7',hair:'#211a31',style:11}
+];
+function makeGallerySkin(def){
+ const c=document.createElement('canvas');c.width=64;c.height=64;const g=c.getContext('2d');
+ const fill=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+ // Face, hair and head regions
+ fill(8,8,8,8,def.detail);fill(8,8,8,3,def.hair);fill(8,8,8,1,def.accent);
+ fill(9,12,2,2,'#29252a');fill(13,12,2,2,'#29252a');fill(11,15,3,1,'#8d5548');
+ // Shirt and sleeves
+ fill(20,20,8,12,def.base);fill(20,20,8,2,def.accent);fill(20,24,8,2,def.accent);
+ fill(44,20,4,12,def.base);fill(44,20,4,2,def.accent);fill(44,28,4,4,def.accent);
+ fill(36,52,4,12,def.base);fill(36,52,4,2,def.accent);
+ fill(4,20,4,12,def.base);fill(4,20,4,2,def.accent);
+ // Pants and boots
+ fill(4,32,4,4,def.hair);fill(44,32,4,4,def.hair);
+ fill(20,52,4,12,def.hair);fill(24,52,4,12,def.hair);
+ fill(20,60,8,4,def.accent);
+ // Outfit details vary by design
+ if(def.style%3===0){fill(23,22,2,8,def.detail);fill(22,27,4,1,def.accent)}
+ else if(def.style%3===1){fill(22,22,4,8,def.accent);fill(23,23,2,6,def.base)}
+ else {fill(20,25,8,2,def.detail);fill(23,20,2,12,def.accent)}
+ // Pixel hair cap top and side details
+ fill(40,0,8,8,def.hair);fill(0,0,8,8,def.hair);fill(0,8,8,8,def.hair);
+ fill(16,0,8,8,def.hair);fill(24,0,8,8,def.hair);
+ // Cap category: draw a clear cap crown and front brim on the head texture.
+ 
+ // Arm and leg accents
+ fill(44,24,4,2,def.detail);fill(4,24,4,2,def.detail);
+ fill(20,56,4,2,def.accent);fill(24,56,4,2,def.accent);
+ return c.toDataURL('image/png');
+}
+const galleryItems=galleryDefinitions.map(d=>({...d,data:makeGallerySkin(d)}));
+function renderGallery(){
+ const q=($('#skinSearch').value||'').toLowerCase(),cat=$('#skinCategory').value;
+ const items=galleryItems.filter(x=>(cat==='all'||x.category===cat)&&(x.name.toLowerCase().includes(q)||x.category.toLowerCase().includes(q)));
+ $('#galleryGrid').innerHTML='';$('#galleryCount').textContent=items.length+' skins';
+ items.forEach(item=>{
+  const card=document.createElement('article');card.className='gallery-card';
+  const preview=document.createElement('div');preview.className='gallery-preview';const img=document.createElement('img');img.src=item.data;img.alt=item.name+' Minecraft skin';preview.append(img);
+  const info=document.createElement('div');info.className='gallery-info';const name=document.createElement('strong');name.textContent=item.name;const meta=document.createElement('small');meta.textContent=item.category+' · Steve model';
+  const actions=document.createElement('div');actions.className='actions';
+  const use=document.createElement('button');use.className='btn';use.textContent='Use skin';use.onclick=()=>{loadSkin({name:item.name,model:'classic',data:item.data});};
+  const download=document.createElement('button');download.className='btn secondary';download.textContent='Download PNG';download.onclick=()=>{const a=document.createElement('a');a.href=item.data;a.download=item.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';a.click()};
+  actions.append(use,download);info.append(name,meta,actions);card.append(preview,info);$('#galleryGrid').append(card);
+ });
+}
+$('#skinSearch').addEventListener('input',renderGallery);$('#skinCategory').addEventListener('change',renderGallery);$('#galleryRefresh').onclick=()=>{galleryItems.sort(()=>Math.random()-.5);renderGallery()};
+
+
+/* Cape Studio: all cape files use the requested transparent 64x32 PNG format. */
+const capeCanvas=$('#capeCanvas'),capeCtx=capeCanvas.getContext('2d',{willReadFrequently:true});
+let capeTool='pencil',capePainting=false;
+function makeCapeTexture(base,accent,detail,pattern){
+ const c=document.createElement('canvas');c.width=64;c.height=32;const g=c.getContext('2d');
+ // Keep the texture transparent outside the painted cape panels; preserve 64x32 UV canvas.
+ const px=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+ // Cape UV net: two broad panels, narrow side strips, and top/bottom edges.
+ px(1,1,10,16,base);px(12,1,10,16,base);px(0,1,1,16,accent);px(11,1,1,16,accent);
+ px(1,0,10,1,accent);px(1,17,10,1,accent);px(12,0,10,1,accent);px(12,17,10,1,accent);
+ if(pattern===0){px(4,4,4,1,detail);px(5,5,2,6,detail);px(4,11,4,1,detail);px(3,7,1,2,accent);px(8,7,1,2,accent)}
+ if(pattern===1){for(let y=3;y<15;y+=4)px(2,y,8,1,accent);px(5,3,2,12,detail)}
+ if(pattern===2){for(let i=0;i<6;i++){px(5-i,3+i*2,2+i*2,1,accent)}px(5,7,2,4,detail)}
+ if(pattern===3){px(3,4,6,8,accent);px(4,5,4,6,base);px(5,6,2,4,detail);px(2,13,8,1,accent)}
+ return c;
+}
+const capePresets=[
+{name:'Royal Gold',base:'#20202a',accent:'#d6ad55',detail:'#f4df9a',pattern:0},
+{name:'Frost Rune',base:'#24536b',accent:'#77d5e5',detail:'#e0fbff',pattern:2},
+{name:'Crimson',base:'#651e2a',accent:'#d94b55',detail:'#f2c4a5',pattern:1},
+{name:'Emerald',base:'#174c38',accent:'#65c28a',detail:'#d1f1bd',pattern:3},
+{name:'Void',base:'#171322',accent:'#8e63cf',detail:'#d8c2ff',pattern:2},
+{name:'Ocean',base:'#17416d',accent:'#4c9be8',detail:'#c4e9ff',pattern:1},
+{name:'Sunset',base:'#8b3d2c',accent:'#f0a14d',detail:'#ffe0a0',pattern:0},
+{name:'Rose',base:'#713b58',accent:'#e48bb5',detail:'#ffe0ed',pattern:3},{name:'Obsidian',base:'#17171d',accent:'#8b8b9b',detail:'#f1f1f5',pattern:0},{name:'Amethyst',base:'#38204f',accent:'#b18be0',detail:'#ead8ff',pattern:2},{name:'Lime Pulse',base:'#24442a',accent:'#9bd94d',detail:'#e5ffb4',pattern:1},{name:'Royal Crimson',base:'#4c1420',accent:'#e5a2aa',detail:'#fff0e8',pattern:3},{name:'Storm',base:'#34475b',accent:'#9cb9d3',detail:'#e8f5ff',pattern:1},{name:'Copper',base:'#59351f',accent:'#d68a4d',detail:'#ffe0b2',pattern:2},{name:'Aurora',base:'#174b50',accent:'#62d6b0',detail:'#c4fff0',pattern:0},{name:'Starlight',base:'#202044',accent:'#8b8de8',detail:'#fff4c8',pattern:3}
+];
+const capeItems=capePresets.map(p=>({...p,data:makeCapeTexture(p.base,p.accent,p.detail,p.pattern).toDataURL('image/png')}));
+function renderCapeGallery(){
+ const grid=$('#capeGalleryGrid');grid.innerHTML='';
+ capeItems.forEach(item=>{
+  const card=document.createElement('article');card.className='gallery-card';
+  const pv=document.createElement('div');pv.className='gallery-preview';pv.style.height='105px';
+  const img=document.createElement('img');img.src=item.data;img.alt=item.name+' cape texture';img.style.width='100%';img.style.height='90px';img.style.objectFit='contain';pv.append(img);
+  const info=document.createElement('div');info.className='gallery-info';
+  const name=document.createElement('strong');name.textContent=item.name;
+  const meta=document.createElement('small');meta.textContent='64 × 32 transparent PNG';
+  const actions=document.createElement('div');actions.className='actions';
+  const edit=document.createElement('button');edit.className='btn secondary';edit.textContent='Edit';edit.onclick=()=>loadCape(item.data);
+  const dl=document.createElement('button');dl.className='btn';dl.textContent='Download';dl.onclick=()=>downloadCape(item.data,item.name);
+  actions.append(edit,dl);info.append(name,meta,actions);card.append(pv,info);grid.append(card);
+ });
+}
+function loadCape(data){const im=new Image();im.onload=()=>{capeCtx.clearRect(0,0,64,32);capeCtx.drawImage(im,0,0);if(capeTexture)capeTexture.needsUpdate=true;refreshCapeZoom()};im.src=data}
+function downloadCape(data,name='minecraft-cape'){const a=document.createElement('a');a.href=data;a.download=(name.toLowerCase().replace(/[^a-z0-9-_]+/g,'-')||'minecraft-cape')+'.png';a.click()}
+$('#capeExportBtn').onclick=()=>downloadCape(capeCanvas.toDataURL('image/png'),'edited-cape-64x32');
+$('#capeImportBtn').onclick=()=>$('#capeFileInput').click();
+$('#capeFileInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),url=URL.createObjectURL(f);im.onload=()=>{if(im.width!==64||im.height!==32){alert('Cape PNG must be exactly 64×32 pixels.');URL.revokeObjectURL(url);e.target.value='';return}capeCtx.clearRect(0,0,64,32);capeCtx.drawImage(im,0,0);if(capeTexture)capeTexture.needsUpdate=true;URL.revokeObjectURL(url);e.target.value=''};im.onerror=()=>{alert('Invalid PNG cape.');URL.revokeObjectURL(url);e.target.value=''};im.src=url};
+$('[data-cape-tool]').forEach(b=>b.onclick=()=>{capeTool=b.dataset.capeTool;$('[data-cape-tool]').forEach(x=>x.classList.toggle('active',x===b))});
+$('#capeClearBtn').onclick=()=>{capeCtx.clearRect(0,0,64,32);if(capeTexture)capeTexture.needsUpdate=true};
+function capePaint(e){const r=capeCanvas.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*64),y=Math.floor((e.clientY-r.top)/r.height*32);if(x<0||x>63||y<0||y>31)return;if(capeTool==='eraser')capeCtx.clearRect(x,y,1,1);else{capeCtx.fillStyle=$('#capeColor').value;capeCtx.fillRect(x,y,1,1)}if(capeTexture)capeTexture.needsUpdate=true}
+capeCanvas.addEventListener('pointerdown',e=>{capePainting=true;capeCanvas.setPointerCapture(e.pointerId);capePaint(e)});
+capeCanvas.addEventListener('pointermove',e=>{if(capePainting)capePaint(e)});
+['pointerup','pointercancel'].forEach(n=>capeCanvas.addEventListener(n,()=>capePainting=false));
+renderCapeGallery();
+/* Lightweight Three.js cape preview: separate from the skin mannequin. */
+let capeRenderer=null,capeScene=null,capeCamera=null,capeMesh=null,capeTexture=null,capeDragging=false,capeLastX=0,capeRotation=0,capeSway=true;
+function initCape3D(){
+ const el=$('#cape3D');if(!el||!THREE)return;
+ capeScene=new THREE.Scene();capeScene.background=new THREE.Color('#06121a');
+ capeCamera=new THREE.PerspectiveCamera(34,1,.1,30);capeCamera.position.set(0,.05,3.4);
+ capeRenderer=new THREE.WebGLRenderer({canvas:el,antialias:true,alpha:false});
+ capeRenderer.setPixelRatio(Math.min(devicePixelRatio,2));capeRenderer.outputColorSpace=THREE.SRGBColorSpace;
+ capeScene.add(new THREE.HemisphereLight(0xd9f8ff,0x16313c,2));
+ const light=new THREE.DirectionalLight(0xffffff,2.3);light.position.set(-2,3,4);capeScene.add(light);
+ capeTexture=new THREE.CanvasTexture(capeCanvas);capeTexture.colorSpace=THREE.SRGBColorSpace;capeTexture.magFilter=THREE.NearestFilter;capeTexture.minFilter=THREE.NearestFilter;
+ const mat=new THREE.MeshStandardMaterial({map:capeTexture,transparent:true,side:THREE.DoubleSide,roughness:.86});
+ const geo=new THREE.PlaneGeometry(1.15,1.75,18,24);capeMesh=new THREE.Mesh(geo,mat);capeScene.add(capeMesh);
+ const rail=new THREE.Mesh(new THREE.BoxGeometry(1.22,.07,.09),new THREE.MeshStandardMaterial({color:0x1b5263,metalness:.45,roughness:.5}));rail.position.y=.91;capeScene.add(rail);
+ el.addEventListener('pointerdown',e=>{capeDragging=true;capeLastX=e.clientX;el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(capeDragging){capeRotation+=(e.clientX-capeLastX)*.012;capeMesh.rotation.y=capeRotation;capeLastX=e.clientX}});
+ ['pointerup','pointercancel'].forEach(n=>el.addEventListener(n,()=>capeDragging=false));
+ $('#capeResetView').onclick=()=>{capeRotation=0;capeMesh.rotation.set(0,0,0)};
+ $('#capeSwing').onclick=()=>{capeSway=!capeSway;$('#capeSwing').textContent='Cape sway: '+(capeSway?'On':'Off')};
+ resizeCape3D();
+}
+function resizeCape3D(){if(!capeRenderer)return;const el=$('#cape3D'),w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;capeRenderer.setSize(w,h,false);capeCamera.aspect=w/h;capeCamera.updateProjectionMatrix()}
+function renderCape3D(){if(!capeRenderer)return;if(capeSway&&!capeDragging)capeMesh.rotation.z=Math.sin(performance.now()*.0014)*.035;capeRenderer.render(capeScene,capeCamera)}
+function refreshCapeZoom(){const z=Number($('#capeZoom').value);capeCanvas.style.width='min(100%,'+(640*z)+'px)';$('#capeZoomLabel').textContent=z+'×'}$('#capeZoom').oninput=refreshCapeZoom;refreshCapeZoom();
+function refreshSkinZoom(){const z=Number($('#skinZoom').value);canvas.style.width='min(100%,'+(420*z)+'px)';$('#skinZoomLabel').textContent=z+'×'}$('#skinZoom').oninput=refreshSkinZoom;refreshSkinZoom();
+
+function defaultSkin(){ctx.clearRect(0,0,64,64);ctx.fillStyle='#c49a55';ctx.fillRect(8,8,8,8);ctx.fillStyle='#e7c48b';ctx.fillRect(8,8,8,3);ctx.fillStyle='#3b3026';ctx.fillRect(8,13,8,3);ctx.fillStyle='#e5bb83';ctx.fillRect(20,20,8,12);ctx.fillStyle='#22252b';ctx.fillRect(20,32,8,4);ctx.fillRect(4,20,4,12);ctx.fillRect(4,32,4,4);ctx.fillRect(44,20,4,12);ctx.fillRect(44,32,4,4);ctx.fillStyle='#b58a51';ctx.fillRect(0,0,64,64);ctx.fillStyle='#e5bb83';ctx.fillRect(8,8,8,8);ctx.fillStyle='#332b25';ctx.fillRect(10,11,2,2);ctx.fillRect(14,11,2,2);ctx.fillRect(11,14,4,1);ctx.fillStyle='#b58a51';ctx.fillRect(20,20,8,12);ctx.fillStyle='#303844';ctx.fillRect(20,32,8,4);ctx.fillRect(4,20,4,12);ctx.fillRect(44,20,4,12);ctx.fillRect(4,32,4,4);ctx.fillRect(44,32,4,4);ctx.fillStyle='#e5bb83';ctx.fillRect(4,20,4,12);ctx.fillRect(44,20,4,12);ctx.fillStyle='#303844';ctx.fillRect(4,32,4,4);ctx.fillRect(44,32,4,4);ctx.fillStyle='#252a34';ctx.fillRect(20,36,4,12);ctx.fillRect(24,36,4,12);ctx.fillStyle='#b58a51';ctx.fillRect(32,0,8,8);ctx.fillRect(0,0,8,8)}
+function snapshot(){history.push(ctx.getImageData(0,0,64,64));if(history.length>60)history.shift();redoStack=[]}
+function refresh(){ctx.imageSmoothingEnabled=false;render3D()}
+function draw(){const temp=document.createElement('canvas');temp.width=64;temp.height=64;temp.getContext('2d').putImageData(ctx.getImageData(0,0,64,64),0,0);ctx.clearRect(0,0,64,64);ctx.drawImage(temp,0,0);refresh()}
+function setPixel(x,y,color){if(x<0||x>63||y<0||y>63)return;ctx.fillStyle=color;ctx.fillRect(x,y,1,1)}
+function pos(e){const r=canvas.getBoundingClientRect();return [Math.floor((e.clientX-r.left)/r.width*64),Math.floor((e.clientY-r.top)/r.height*64)]}
+function flood(x,y,replacement){const img=ctx.getImageData(0,0,64,64),d=img.data,i=(y*64+x)*4,target=[d[i],d[i+1],d[i+2],d[i+3]],c=parseInt(replacement.slice(1),16),rep=[c>>16,(c>>8)&255,c&255,255];if(target.every((v,j)=>v===rep[j]))return;const stack=[[x,y]],seen=new Uint8Array(4096);while(stack.length){const [a,b]=stack.pop();if(a<0||a>=64||b<0||b>=64)continue;const n=b*64+a;if(seen[n])continue;seen[n]=1;const k=n*4;if(d[k]!==target[0]||d[k+1]!==target[1]||d[k+2]!==target[2]||d[k+3]!==target[3])continue;d.set(rep,k);stack.push([a+1,b],[a-1,b],[a,b+1],[a,b-1])}ctx.putImageData(img,0,0)}
+function paint(e){const [x,y]=pos(e);if(tool==='picker'){const p=ctx.getImageData(x,y,1,1).data;selectedColor='#'+[...p].slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join('');$('#colorPicker').value=selectedColor;$('#hexColor').value=selectedColor.toUpperCase();return}if(tool==='fill'){snapshot();flood(x,y,selectedColor);refresh();return}setPixel(x,y,tool==='eraser'?'#00000000':selectedColor);refresh()}
+canvas.addEventListener('pointerdown',e=>{painting=true;canvas.setPointerCapture(e.pointerId);snapshot();paint(e)});canvas.addEventListener('pointermove',e=>{if(painting&&tool!=='fill'&&tool!=='picker')paint(e)});canvas.addEventListener('pointerup',()=>painting=false);canvas.addEventListener('pointercancel',()=>painting=false);
+function hexValid(v){return /^#[0-9a-f]{6}$/i.test(v)}
+$('#colorPicker').addEventListener('input',e=>{selectedColor=e.target.value;$('#hexColor').value=selectedColor.toUpperCase();updatePalette()});$('#hexColor').addEventListener('change',e=>{if(hexValid(e.target.value)){selectedColor=e.target.value;$('#colorPicker').value=selectedColor;updatePalette()}});
+function updatePalette(){$$('.swatch').forEach(b=>b.classList.toggle('selected',b.dataset.color.toLowerCase()===selectedColor.toLowerCase()))}
+colors.forEach(c=>{const b=document.createElement('button');b.className='swatch';b.style.background=c;b.dataset.color=c;b.title=c;b.onclick=()=>{selectedColor=c;$('#colorPicker').value=c;$('#hexColor').value=c.toUpperCase();updatePalette()};$('#palette').append(b)});updatePalette();
+$$('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;$$('[data-tool]').forEach(x=>x.classList.toggle('active',x===b))});
+$('#undoBtn').onclick=()=>{if(history.length){redoStack.push(ctx.getImageData(0,0,64,64));ctx.putImageData(history.pop(),0,0);refresh()}};$('#redoBtn').onclick=()=>{if(redoStack.length){history.push(ctx.getImageData(0,0,64,64));ctx.putImageData(redoStack.pop(),0,0);refresh()}};
+$('#clearBtn').onclick=()=>{snapshot();ctx.clearRect(0,0,64,64);refresh()};
+$('#modelSelect').onchange=e=>{model=e.target.value;render3D()};
+function navigate(page){
+ const target=document.getElementById(page);
+ if(!target||!target.classList.contains('page')){console.error('Unknown SkinStudio page:',page);return}
+ document.querySelectorAll('main .page').forEach(p=>{
+  const active=p===target;
+  p.classList.toggle('active',active);
+  p.style.display=active?'block':'none';
+  p.setAttribute('aria-hidden',active?'false':'true');
+ });
+ document.querySelectorAll('.nav button[data-page]').forEach(b=>{
+  const active=b.dataset.page===page;
+  b.classList.toggle('active',active);
+  b.setAttribute('aria-current',active?'page':'false');
+ });
+ if(page==='editor')setTimeout(()=>{resize3D();render3D()},100);
+ if(page==='library')renderLibrary();
+ window.scrollTo({top:0,behavior:'instant'});
+}
+document.querySelectorAll('.nav button[data-page]').forEach(b=>{
+ b.addEventListener('click',e=>{e.preventDefault();navigate(b.dataset.page)});
+});
+['topCreate','heroCreate','libraryCreate'].forEach(id=>$('#'+id).onclick=()=>navigate('editor'));$('#viewLibrary').onclick=()=>navigate('library');
+function texture(){return new THREE.CanvasTexture(canvas)}
+let scene,camera,renderer,character,autoRotate=false,drag=false,lastX=0,lastY=0;
+function init3D(){const el=$('#view3d');scene=new THREE.Scene();scene.background=new THREE.Color('#211b10');camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(3,2.1,5);camera.lookAt(0,1.05,0);renderer=new THREE.WebGLRenderer({canvas:el,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;scene.add(new THREE.HemisphereLight(0xffffff,0x4b3820,2));const light=new THREE.DirectionalLight(0xffe1a3,2.2);light.position.set(3,5,4);scene.add(light);character=new THREE.Group();scene.add(character);buildCharacter();const floor=new THREE.Mesh(new THREE.CircleGeometry(1.2,48),new THREE.MeshStandardMaterial({color:0x3a2d18,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;scene.add(floor);el.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;el.setPointerCapture(e.pointerId)});el.addEventListener('pointermove',e=>{if(drag){character.rotation.y+=(e.clientX-lastX)*.012;character.rotation.x=Math.max(-.25,Math.min(.25,character.rotation.x+(e.clientY-lastY)*.005));lastX=e.clientX;lastY=e.clientY}});['pointerup','pointercancel'].forEach(n=>el.addEventListener(n,()=>drag=false));resize3D();animate()}
+function resize3D(){if(!renderer)return;const el=$('#view3d'),w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+function cropMat(x,y,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(canvas,x,y,w,h,0,0,w,h);const t=new THREE.CanvasTexture(c);t.magFilter=THREE.NearestFilter;t.minFilter=THREE.NearestFilter;t.colorSpace=THREE.SRGBColorSpace;return new THREE.MeshStandardMaterial({map:t,roughness:1})}
+function part(w,h,d,uv,px,py,pz){const mats=uv.map(a=>cropMat(...a));const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mats);mesh.position.set(px,py,pz);character.add(mesh);const gridGeo=new THREE.BoxGeometry(w*1.002,h*1.002,d*1.002,8,12,4);const gridMat=new THREE.MeshBasicMaterial({color:0x79eaff,wireframe:true,transparent:true,opacity:.13,depthWrite:false});const grid=new THREE.Mesh(gridGeo,gridMat);grid.position.set(px,py,pz);character.add(grid);return mesh}
+function buildCharacter(){while(character.children.length){const o=character.children.pop();if(o.geometry)o.geometry.dispose();if(o.material)Array.isArray(o.material)?o.material.forEach(m=>m.dispose()):o.material.dispose()}const armW=model==='slim'?.1875:.25;const head=[[0,8,8,8],[16,8,8,8],[8,0,8,8],[16,0,8,8],[8,8,8,8],[24,8,8,8]];const torso=[[16,20,4,12],[28,20,4,12],[20,16,8,4],[28,16,8,4],[20,20,8,12],[32,20,8,12]];const legR=[[0,20,4,12],[8,20,4,12],[4,16,4,4],[8,16,4,4],[4,20,4,12],[12,20,4,12]];const legL=[[16,52,4,12],[24,52,4,12],[20,48,4,4],[24,48,4,4],[20,52,4,12],[28,52,4,12]];const armR=[[40,20,4,12],[48,20,4,12],[44,16,4,4],[48,16,4,4],[44,20,4,12],[52,20,4,12]];const armL=[[32,52,4,12],[40,52,4,12],[36,48,4,4],[40,48,4,4],[36,52,4,12],[44,52,4,12]];part(.5,.5,.5,head,0,1.5,0);part(.5,.75,.25,torso,0,.875,0);part(.25,.75,.25,legR,-.125,.125,0);part(.25,.75,.25,legL,.125,.125,0);part(armW,.75,.25,armR,-.375,.875,0);part(armW,.75,.25,armL,.375,.875,0);character.rotation.set(0,.45,0)}
+function render3D(){if(!scene)return;buildCharacter()}
+function animate(){requestAnimationFrame(animate);if(autoRotate&&!drag)character.rotation.y+=.008;renderer.render(scene,camera);renderCape3D()}
+$('#resetView').onclick=()=>{character.rotation.set(0,.45,0);camera.position.set(3,2.1,5);camera.lookAt(0,1.05,0)};$('#rotateBtn').onclick=()=>{autoRotate=!autoRotate;$('#rotateBtn').textContent='Auto rotate: '+(autoRotate?'On':'Off')};
+function resizeCanvas(){if(renderer)resize3D()}window.addEventListener('resize',()=>{resizeCanvas();resizeCape3D()});
+function dataURL(){const c=document.createElement('canvas');c.width=64;c.height=64;c.getContext('2d').drawImage(canvas,0,0);return c.toDataURL('image/png')}
+function exportPNG(){const a=document.createElement('a');a.href=dataURL();a.download=(($('#skinName').value||'minecraft-skin').trim().replace(/[^a-z0-9-_]+/gi,'-')||'minecraft-skin')+'.png';a.click()}
+$('#exportBtn').onclick=exportPNG;$('#importBtn').onclick=()=>$('#fileInput').click();$('#fileInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),url=URL.createObjectURL(f);im.onload=()=>{if(im.width!==64||im.height!==64){alert('Skin PNG must be exactly 64×64 pixels.');URL.revokeObjectURL(url);e.target.value='';return}snapshot();ctx.clearRect(0,0,64,64);ctx.drawImage(im,0,0);refresh();URL.revokeObjectURL(url);e.target.value=''};im.onerror=()=>{alert('Invalid PNG skin.');URL.revokeObjectURL(url);e.target.value=''};im.src=url};
+function saveSkin(){const name=($('#skinName').value||'My Skin').trim();const entry={id:Date.now(),name,model,data:dataURL(),updated:new Date().toISOString()};const i=saved.findIndex(s=>s.name===name);if(i>=0)saved[i]=entry;else saved.unshift(entry);storeSaved();currentName=name;renderLibrary();renderRecent();alert('Skin saved to your library!')}
+$('#saveBtn').onclick=saveSkin;function loadSkin(s){const im=new Image();im.onload=()=>{snapshot();ctx.clearRect(0,0,64,64);ctx.drawImage(im,0,0,64,64);$('#skinName').value=s.name;$('#modelSelect').value=s.model||'classic';model=s.model||'classic';refresh();navigate('editor')};im.src=s.data}
+function renderCards(el,arr){el.innerHTML='';if(!arr.length){el.innerHTML='<div class="empty">No saved skins yet. Create one in the editor.</div>';return}arr.forEach(s=>{const card=document.createElement('div');card.className='skin-card';const thumb=document.createElement('div');thumb.className='skin-thumb';const img=document.createElement('img');img.src=s.data;thumb.append(img);const info=document.createElement('div');info.className='skin-info';const strong=document.createElement('strong');strong.textContent=s.name;const small=document.createElement('small');small.textContent=(s.model==='slim'?'Alex':'Steve')+' model';const edit=document.createElement('button');edit.className='btn secondary';edit.textContent='Edit skin';edit.onclick=()=>loadSkin(s);const del=document.createElement('button');del.className='tool';del.style.width='100%';del.textContent='Delete';del.onclick=()=>{if(confirm('Delete '+s.name+'?')){saved=saved.filter(x=>x.id!==s.id);storeSaved();renderLibrary();renderRecent()}};info.append(strong,small,edit,del);card.append(thumb,info);el.append(card)})}
+function renderLibrary(){renderCards($('#libraryGrid'),saved)}function renderRecent(){renderCards($('#recentGrid'),saved.slice(0,3))}
+$('#newBtn').onclick=()=>{if(confirm('Start a new blank skin? Unsaved changes will be lost.')){snapshot();defaultSkin();$('#skinName').value='My Minecraft Skin';model='classic';$('#modelSelect').value='classic';refresh()}};defaultSkin();threeReady.then(mod=>{if(mod){init3D();initCape3D()}});renderRecent();renderLibrary();renderGallery();
+</script>
+
+<script>
+/* Standalone navigation fallback: works even if the optional 3D module/CDN fails. */
+(function(){
+ function showPage(name){
+  var target=document.getElementById(name);
+  if(!target || !target.classList.contains('page')) return;
+  document.querySelectorAll('main .page').forEach(function(p){
+   var active=p===target;
+   p.classList.toggle('active',active);
+   p.style.display=active?'block':'none';
+   p.setAttribute('aria-hidden',active?'false':'true');
+  });
+  document.querySelectorAll('.nav button[data-page]').forEach(function(b){
+   var active=b.getAttribute('data-page')===name;
+   b.classList.toggle('active',active);
+   if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  });
+  window.scrollTo(0,0);
+ }
+ document.addEventListener('click',function(e){
+  var tab=e.target.closest('.nav button[data-page]');
+  if(tab){e.preventDefault();showPage(tab.getAttribute('data-page'));return;}
+  var id=e.target.closest('#topCreate,#heroCreate,#libraryCreate');
+  if(id){e.preventDefault();showPage('editor');return;}
+  var lib=e.target.closest('#viewLibrary');
+  if(lib){e.preventDefault();showPage('library');}
+ },true);
+})();
+</script>
+
+</body></html>
