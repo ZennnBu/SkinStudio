@@ -3,29 +3,40 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+
 concurrency:
-  group: skinstudio-publish
+  group: skinstudio-pages
   cancel-in-progress: true
+
 jobs:
   publish:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
-      - name: Publish website to gh-pages
-        uses: peaceiris/actions-gh-pages@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website files
+        uses: actions/upload-pages-artifact@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: .
-          force_orphan: true
-      - name: Show published website link
+          path: .
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Add website link to build summary
         run: |
-          echo "## SkinStudio published" >> "$GITHUB_STEP_SUMMARY"
+          echo "## SkinStudio published successfully" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "🌐 **Website:** https://zennnbu.github.io/SkinStudio/" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "If the link shows 404, enable GitHub Pages in Settings → Pages and select branch `gh-pages`, folder `/(root)`." >> "$GITHUB_STEP_SUMMARY"
-          echo "Website: https://zennnbu.github.io/SkinStudio/"
+          echo "🌐 **Website:** ${{ steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"
