@@ -34,7 +34,7 @@
 </div></div></div></div>
 </section>
 <section class="page" id="library"><div class="hero"><div><div class="eyebrow">Your collection</div><h1>My <span style="color:var(--gold)">Skins</span></h1><p>Saved designs live here, ready to edit or export.</p></div><button class="btn" id="libraryCreate">＋ New skin</button></div><div class="saved-grid" id="libraryGrid"><div class="empty">No saved skins yet. Create one in the editor.</div></div></section>
-<section class="page" id="gallery"><div class="hero"><div><div class="eyebrow">Find your next look</div><h1>Skin <span style="color:var(--gold)">Suggestions</span></h1><p>Browse ready-made Minecraft skins. Preview one in the editor, customize it, or download its PNG.</p></div><button class="btn secondary" id="galleryRefresh">↻ Refresh picks</button></div><div class="gallery-tools"><input id="skinSearch" type="search" placeholder="Search skins..."><select id="skinCategory"><option value="all">All categories</option><option value="PvP">PvP</option><option value="Hoodie">Hoodie</option><option value="Fantasy">Fantasy</option><option value="Cute">Cute</option><option value="Classic">Classic</option><option value="Gamer">Gamer</option></select></div><div class="sectionhead"><h2>Recommended for players</h2><span class="sub" id="galleryCount"></span></div><div class="gallery-grid" id="galleryGrid"></div><p class="notice">These are original sample skins made inside SkinStudio. Choose “Use skin” to open one in the editor. Downloaded PNG files can be imported through Minecraft’s skin settings.</p></section>
+<section class="page" id="gallery"><div class="hero"><div><div class="eyebrow">Find your next look</div><h1>Skin <span style="color:var(--gold)">Suggestions</span></h1><p>Browse ready-made Minecraft skins. Preview one in the editor, customize it, or download its PNG.</p></div><button class="btn secondary" id="galleryRefresh">↻ Refresh picks</button></div><div class="gallery-tools"><input id="skinSearch" type="search" placeholder="Search skins..."><select id="skinCategory"><option value="all">All categories</option><option value="PvP">PvP</option><option value="Hoodie">Hoodie</option><option value="Fantasy">Fantasy</option><option value="Cute">Cute</option><option value="Classic">Classic</option><option value="Gamer">Gamer</option><option value="Caps">Caps</option></select></div><div class="sectionhead"><h2>Recommended for players</h2><span class="sub" id="galleryCount"></span></div><div class="gallery-grid" id="galleryGrid"></div><p class="notice">These are original sample skins made inside SkinStudio. Choose “Use skin” to open one in the editor. Downloaded PNG files can be imported through Minecraft’s skin settings.</p></section>
 </main>
 <footer class="footer"><span>SkinStudio · Independent Minecraft skin creation tool</span><span>Not affiliated with Mojang or Microsoft.</span></footer>
 </div>
@@ -59,7 +59,11 @@ const galleryDefinitions=[
 {name:'Violet PvP',category:'PvP',base:'#51417c',accent:'#ad8de0',detail:'#e6d8c9',hair:'#24202f',style:8},
 {name:'Sunny Friend',category:'Cute',base:'#e0b94e',accent:'#f4df8c',detail:'#f1d4ad',hair:'#70462e',style:9},
 {name:'Iron Explorer',category:'Classic',base:'#68717b',accent:'#b7c0c8',detail:'#d9bd9b',hair:'#393b40',style:10},
-{name:'Pixel Racer',category:'Gamer',base:'#b54c38',accent:'#f2c34e',detail:'#ead1b1',hair:'#29232b',style:11}
+{name:'Pixel Racer',category:'Gamer',base:'#b54c38',accent:'#f2c34e',detail:'#ead1b1',hair:'#29232b',style:11},
+{name:'Street Cap',category:'Caps',base:'#334c73',accent:'#e2b84f',detail:'#e7c6a4',hair:'#34251f',style:12,cap:'#b93f39'},
+{name:'Black Snapback',category:'Caps',base:'#35343b',accent:'#b7a0df',detail:'#e2c5a6',hair:'#211d22',style:13,cap:'#17171c'},
+{name:'Sky Blue Cap',category:'Caps',base:'#4d879c',accent:'#d6e9e7',detail:'#e9c9a8',hair:'#493329',style:14,cap:'#55a9d1'},
+{name:'Golden Cap',category:'Caps',base:'#80602e',accent:'#e8c66c',detail:'#efd4b0',hair:'#39291f',style:15,cap:'#d3a63d'}
 ];
 function makeGallerySkin(def){
  const c=document.createElement('canvas');c.width=64;c.height=64;const g=c.getContext('2d');
@@ -83,6 +87,8 @@ function makeGallerySkin(def){
  // Pixel hair cap top and side details
  fill(40,0,8,8,def.hair);fill(0,0,8,8,def.hair);fill(0,8,8,8,def.hair);
  fill(16,0,8,8,def.hair);fill(24,0,8,8,def.hair);
+ // Cap category: draw a clear cap crown and front brim on the head texture.
+ if(def.category==='Caps'){fill(8,0,8,8,def.cap);fill(16,0,8,8,def.cap);fill(24,0,8,8,def.cap);fill(8,8,8,2,def.cap);fill(8,10,8,1,def.accent);fill(0,0,8,8,def.cap);fill(0,8,8,3,def.cap)}
  // Arm and leg accents
  fill(44,24,4,2,def.detail);fill(4,24,4,2,def.detail);
  fill(20,56,4,2,def.accent);fill(24,56,4,2,def.accent);
