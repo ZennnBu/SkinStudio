@@ -21,3 +21,11 @@ jobs:
           publish_branch: gh-pages
           publish_dir: .
           force_orphan: true
+      - name: Show published website link
+        run: |
+          echo "## SkinStudio published" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "🌐 **Website:** https://zennnbu.github.io/SkinStudio/" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "If the link shows 404, enable GitHub Pages in Settings → Pages and select branch `gh-pages`, folder `/(root)`." >> "$GITHUB_STEP_SUMMARY"
+          echo "Website: https://zennnbu.github.io/SkinStudio/"
