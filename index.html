@@ -48,7 +48,7 @@
 <footer class="footer"><span>SkinStudio · Independent Minecraft skin creation tool</span><span>Not affiliated with Mojang or Microsoft.</span></footer>
 </div>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+let THREE=null;const threeReady=import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then(mod=>{THREE=mod;return mod}).catch(err=>{console.warn('3D preview unavailable; editor remains usable.',err);return null});
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const canvas=$('#skinCanvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.imageSmoothingEnabled=false;
 const colors=['#171717','#373737','#777777','#eeeeee','#8c2525','#d34c35','#d98a42','#e4c66a','#536f43','#8fb36a','#397b9b','#7bb9cf','#393b75','#7662a6','#bd83a9','#e8c5a1','#79543c','#b18a61','#f2d8b0','#24202b','#c49a55','#f0d28b','#ffffff','#000000'];
@@ -211,6 +211,6 @@ function saveSkin(){const name=($('#skinName').value||'My Skin').trim();const en
 $('#saveBtn').onclick=saveSkin;function loadSkin(s){const im=new Image();im.onload=()=>{snapshot();ctx.clearRect(0,0,64,64);ctx.drawImage(im,0,0,64,64);$('#skinName').value=s.name;$('#modelSelect').value=s.model||'classic';model=s.model||'classic';refresh();navigate('editor')};im.src=s.data}
 function renderCards(el,arr){el.innerHTML='';if(!arr.length){el.innerHTML='<div class="empty">No saved skins yet. Create one in the editor.</div>';return}arr.forEach(s=>{const card=document.createElement('div');card.className='skin-card';const thumb=document.createElement('div');thumb.className='skin-thumb';const img=document.createElement('img');img.src=s.data;thumb.append(img);const info=document.createElement('div');info.className='skin-info';const strong=document.createElement('strong');strong.textContent=s.name;const small=document.createElement('small');small.textContent=(s.model==='slim'?'Alex':'Steve')+' model';const edit=document.createElement('button');edit.className='btn secondary';edit.textContent='Edit skin';edit.onclick=()=>loadSkin(s);const del=document.createElement('button');del.className='tool';del.style.width='100%';del.textContent='Delete';del.onclick=()=>{if(confirm('Delete '+s.name+'?')){saved=saved.filter(x=>x.id!==s.id);storeSaved();renderLibrary();renderRecent()}};info.append(strong,small,edit,del);card.append(thumb,info);el.append(card)})}
 function renderLibrary(){renderCards($('#libraryGrid'),saved)}function renderRecent(){renderCards($('#recentGrid'),saved.slice(0,3))}
-$('#newBtn').onclick=()=>{if(confirm('Start a new blank skin? Unsaved changes will be lost.')){snapshot();defaultSkin();$('#skinName').value='My Minecraft Skin';model='classic';$('#modelSelect').value='classic';refresh()}};defaultSkin();init3D();renderRecent();renderLibrary();renderGallery();
+$('#newBtn').onclick=()=>{if(confirm('Start a new blank skin? Unsaved changes will be lost.')){snapshot();defaultSkin();$('#skinName').value='My Minecraft Skin';model='classic';$('#modelSelect').value='classic';refresh()}};defaultSkin();threeReady.then(mod=>{if(mod)init3D()});renderRecent();renderLibrary();renderGallery();
 </script>
 </body></html>
